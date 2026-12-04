@@ -1,0 +1,35 @@
+{
+  "name": "pieczak-node",
+  "version": "0.1.1",
+  "private": true,
+  "description": "A small Cloudflare Worker that gives a capped part of your own free Workers AI allowance to the public Pieczak pool.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "deploy": "npx wrangler deploy"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DISPLAY_NAME": {
+        "description": "Name shown in the public thank-you list. Keep `anonymous` to stay unnamed."
+      },
+      "DAILY_NEURONS": {
+        "description": "The most this node gives per day (UTC). Every account has 10,000 free neurons a day. On a **paid** Workers plan, use above that is billed to you, so keep this low."
+      },
+      "PAUSED": {
+        "description": "Kill switch: `1` stops all work at once."
+      },
+      "MODELS": {
+        "description": "Optional. Comma-separated model names, if you want to allow fewer models than the built-in list."
+      },
+      "HUB_URL": {
+        "description": "The pool address. While the pool is invite-only it comes with your invitation. Leave it empty if you have none."
+      },
+      "HUB_PUBLIC_KEY": {
+        "description": "The only key whose jobs this node runs. Do not change it."
+      }
+    }
+  }
+}

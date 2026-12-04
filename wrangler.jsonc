@@ -1,0 +1,28 @@
+{
+  // Pieczak Node: gives a capped part of your free Workers AI allowance to the public Pieczak pool.
+  // Deploy: npx wrangler deploy     Stop: set PAUSED to "1" or delete the Worker.
+  "name": "pieczak-node",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "LEDGER", "class_name": "LedgerDO" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LedgerDO"] }],
+  "vars": {
+    // Name shown in the public thank-you list. Leave "anonymous" to stay unnamed.
+    "DISPLAY_NAME": "anonymous",
+    // Most you give per day (UTC). The free Workers AI allowance is 10,000 neurons a day per account.
+    // On a paid Workers plan anything above the allowance is billed to you, so keep this well below it.
+    "DAILY_NEURONS": "5000",
+    // Kill switch: "1" stops all work at once.
+    "PAUSED": "0",
+    // Optional: comma-separated model names, to allow fewer models than the built-in price list.
+    "MODELS": "",
+    // The pool address. Empty until you have one: while the pool is invite-only, your invitation gives it.
+    "HUB_URL": "",
+    // The only key whose jobs this node will run. Leave it as it is unless the project announces a new key.
+    "HUB_PUBLIC_KEY": "IIWqiWzhdIep5MQyHciwOa1R3FMR7dXSXJffoHyrNNo"
+  }
+}
