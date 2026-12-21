@@ -167,3 +167,18 @@ test("nieznane ścieżki i metody dostają jasny błąd", async () => {
   assert.equal((await callNode(env, "/v1/unknown")).status, 404);
   assert.equal((await callNode(env, "/", { method: "DELETE" })).status, 405);
 });
+
+test("Swarm capability is descriptive only: no shard dispatch or GPU capacity", async () => {
+  const env = nodeEnv();
+  const d = await (await callNode(env, "/.well-known/pieczak-node")).json();
+  assert.deepEqual(d.compute_capability, {
+    schema: "pieczak.compute.capability.v1", kind: "whole_model_api",
+    tasks: ["chat", "embed"], sharded_inference: false, qualification: "existing_provider_policy"
+  });
+  const denied = await send(env, job({task:"sharded_inference"}));
+  assert.equal(denied.status, 403);
+  assert.equal(env.AI.calls.length, 0);
+  const paused = await (await callNode(nodeEnv({PAUSED:"1"}), "/.well-known/pieczak-node")).json();
+  assert.equal(paused.budget.remaining, 0);
+  assert.equal(paused.compute_capability.sharded_inference, false);
+});

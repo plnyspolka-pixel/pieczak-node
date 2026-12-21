@@ -48,6 +48,7 @@ async function describe(env, cfg) {
   return {
     protocol: PROTOCOL, kind: "node", version: VERSION, name: cfg.name, provider: "cloudflare-workers-ai", paused: cfg.paused,
     hub: cfg.hub || null, hub_keys: Object.keys(await hubKeys(env.HUB_PUBLIC_KEY)),
+    compute_capability: { schema: "pieczak.compute.capability.v1", kind: "whole_model_api", tasks: ["chat", "embed"], sharded_inference: false, qualification: "existing_provider_policy" },
     accepts: { data_class: ["public"], tasks: ["chat", "embed"], models: cfg.models, max_output_tokens: cfg.maxOutputTokens, max_input_chars: cfg.maxInputChars },
     budget: { unit: METER, day: st.day, limit: st.limit, used: st.used, remaining: cfg.paused ? 0 : st.remaining, jobs: st.jobs },
     totals: st.totals,
